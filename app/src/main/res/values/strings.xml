@@ -1,0 +1,109 @@
+<resources>
+    <string name="app_name">Dewdrop</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_history">History</string>
+    <string name="nav_reminders">Reminders</string>
+
+    <!-- Auth -->
+    <string name="auth_title">Dewdrop</string>
+    <string name="auth_subtitle">Gentle daily hydration reminders and calm tracking, synced everywhere you go.</string>
+    <string name="auth_cta">Sign in with Google</string>
+    <string name="auth_footer">Your hydration logs and reminder schedule stay private to your account.</string>
+    <string name="auth_feature_reminders">Smart reminders tuned to your wake and sleep hours</string>
+    <string name="auth_feature_streaks">Visual progress rings, streaks, and weekly trends</string>
+    <string name="auth_feature_sync">Automatic cloud backup with Google Sign-In</string>
+
+    <!-- Today -->
+    <string name="today_greeting_morning">Good morning</string>
+    <string name="today_greeting_afternoon">Good afternoon</string>
+    <string name="today_greeting_evening">Good evening</string>
+    <string name="today_goal_met">Daily goal reached</string>
+    <string name="today_remaining_format">%1$s left to reach your goal</string>
+    <string name="today_quick_add">Quick add</string>
+    <string name="today_custom_drink">Custom</string>
+    <string name="today_todays_drinks">Today\'s drinks</string>
+    <string name="today_no_drinks_title">Start your first sip</string>
+    <string name="today_no_drinks_subtitle">Tap any quick-add glass above to begin tracking today\'s hydration.</string>
+    <string name="today_next_reminder">Next reminder</string>
+    <string name="today_reminders_paused">Reminders paused</string>
+    <string name="today_snooze_15">Snooze 15m</string>
+    <string name="today_streak_days">%1$d day streak</string>
+    <string name="today_streak_start">Start streak</string>
+    <string name="today_logged_snackbar">Added %1$s</string>
+    <string name="today_undo">Undo</string>
+    <string name="today_deleted_snackbar">Removed drink entry</string>
+
+    <!-- History -->
+    <string name="history_title">Hydration history</string>
+    <string name="history_last_7_days">Last 7 days</string>
+    <string name="history_avg_daily">7-day avg</string>
+    <string name="history_best_day">Best day</string>
+    <string name="history_goals_met">Goals met</string>
+    <string name="history_empty_title">No drinks logged yet</string>
+    <string name="history_empty_subtitle">Your daily sips and weekly hydration trends will appear here.</string>
+    <string name="history_goal_line">Goal</string>
+
+    <!-- Reminders -->
+    <string name="reminders_title">Reminders</string>
+    <string name="reminders_subtitle">Gentle nudges that fit your daily rhythm</string>
+    <string name="reminders_enable_title">Drink water reminders</string>
+    <string name="reminders_enable_subtitle">Notify me throughout my active hours</string>
+    <string name="reminders_interval_label">Remind me every</string>
+    <string name="reminders_window_label">Active window</string>
+    <string name="reminders_wake_time">Wake up</string>
+    <string name="reminders_sleep_time">Wind down</string>
+    <string name="reminders_smart_skip_title">Pause once goal is reached</string>
+    <string name="reminders_smart_skip_subtitle">Skip remaining alerts today after hitting your target</string>
+    <string name="reminders_preview_label">Upcoming today</string>
+    <string name="reminders_test_button">Send test reminder</string>
+    <string name="reminders_test_sent">Test notification sent</string>
+    <string name="reminders_permission_title">Allow notifications</string>
+    <string name="reminders_permission_body">Enable notifications so Dewdrop can gently remind you to drink water throughout the day.</string>
+    <string name="reminders_permission_cta">Enable</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_name">Hydration Reminders</string>
+    <string name="notification_channel_desc">Gentle alerts reminding you to drink water throughout the day.</string>
+    <string name="notification_action_log_250">Log 250 ml</string>
+    <string name="notification_action_snooze">Snooze 15m</string>
+
+    <!-- Settings / Profile Sheet -->
+    <string name="settings_title">Goal &amp; Preferences</string>
+    <string name="settings_daily_goal">Daily target</string>
+    <string name="settings_units">Units</string>
+    <string name="settings_unit_ml">Milliliters (ml)</string>
+    <string name="settings_unit_oz">Fluid ounces (oz)</string>
+    <string name="settings_save">Save changes</string>
+    <string name="settings_sign_out">Sign out</string>
+    <string name="settings_account">Account</string>
+
+    <string name="auth_skip_cta">Skip for now</string>
+    <string name="auth_skip_hint">Use locally on this device · Sign in anytime to sync</string>
+    <string name="guest_mode_badge">Saved on this device</string>
+    <string name="guest_sign_in_to_sync">Sign in to sync</string>
+
+    <!-- Personalized Goal Calculator -->
+    <string name="goal_calc_title">Personalized goal</string>
+    <string name="goal_calc_subtitle">Tailored to your body weight, activity, and climate</string>
+    <string name="goal_calc_weight_label">Body weight</string>
+    <string name="goal_calc_activity_label">Activity level</string>
+    <string name="goal_calc_weather_label">Typical weather</string>
+    <string name="goal_calc_humidity_title">Humid or dry AC air</string>
+    <string name="goal_calc_humidity_subtitle">Add a small buffer for extra moisture loss</string>
+    <string name="goal_calc_apply">Apply personalized goal</string>
+    <string name="goal_calc_open_chip">Personalize goal</string>
+    <string name="goal_calc_base">Weight</string>
+    <string name="goal_calc_activity_short">Activity</string>
+    <string name="goal_calc_weather_short">Weather</string>
+
+    <!-- Custom drink dialog -->
+    <string name="custom_dialog_title">Log a drink</string>
+    <string name="custom_dialog_amount">Amount</string>
+    <string name="custom_dialog_type">Beverage</string>
+    <string name="custom_dialog_note">Note (optional)</string>
+    <string name="custom_dialog_note_hint">e.g. After morning walk</string>
+    <string name="custom_dialog_add">Add drink</string>
+    <string name="custom_dialog_cancel">Cancel</string>
+</resources>

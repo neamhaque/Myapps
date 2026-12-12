@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User hydration goals, units, quick presets, optional body/activity/weather metrics, and local reminder schedule preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID owning this profile (immutable)."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User-facing display name (1 to 80 characters)."
+        },
+        "dailyGoalMl": {
+          "type": "integer",
+          "description": "Daily hydration target in milliliters (500 to 10000)."
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["ML", "OZ"],
+          "description": "Preferred volume display unit."
+        },
+        "remindersEnabled": {
+          "type": "boolean",
+          "description": "Whether scheduled hydration reminders are enabled."
+        },
+        "reminderIntervalMinutes": {
+          "type": "integer",
+          "description": "Interval between reminders in minutes (15 to 360)."
+        },
+        "wakeHour": {
+          "type": "integer",
+          "description": "Reminder window start hour in 24h local time (0 to 23)."
+        },
+        "wakeMinute": {
+          "type": "integer",
+          "description": "Reminder window start minute (0 to 59)."
+        },
+        "sleepHour": {
+          "type": "integer",
+          "description": "Reminder window end hour in 24h local time (0 to 23)."
+        },
+        "sleepMinute": {
+          "type": "integer",
+          "description": "Reminder window end minute (0 to 59)."
+        },
+        "skipWhenGoalMet": {
+          "type": "boolean",
+          "description": "Skip remaining reminders for the day once daily goal is reached."
+        },
+        "quickPresetsMl": {
+          "type": "array",
+          "description": "Up to 6 quick-log container sizes in milliliters."
+        },
+        "weightKg": {
+          "type": "integer",
+          "description": "Optional user body weight in kilograms (25 to 300)."
+        },
+        "weightUnit": {
+          "type": "string",
+          "enum": ["KG", "LB"],
+          "description": "Optional preferred body weight display unit."
+        },
+        "activityLevel": {
+          "type": "string",
+          "enum": ["SEDENTARY", "LIGHT", "MODERATE", "ACTIVE", "INTENSE"],
+          "description": "Optional typical daily physical activity level."
+        },
+        "weatherCondition": {
+          "type": "string",
+          "enum": ["COOL", "MILD", "WARM", "HOT"],
+          "description": "Optional ambient weather or climate condition."
+        },
+        "humidOrDryAir": {
+          "type": "boolean",
+          "description": "Optional adjustment for humid weather or dry indoor AC/heating."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (clients must send FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (clients must send FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "dailyGoalMl",
+        "unit",
+        "remindersEnabled",
+        "reminderIntervalMinutes",
+        "wakeHour",
+        "wakeMinute",
+        "sleepHour",
+        "sleepMinute",
+        "skipWhenGoalMet",
+        "quickPresetsMl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HydrationLog": {
+      "title": "HydrationLog",
+      "description": "A single drink intake entry logged by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID owning this log entry (immutable)."
+        },
+        "amountMl": {
+          "type": "integer",
+          "description": "Volume consumed in milliliters (10 to 5000)."
+        },
+        "beverageType": {
+          "type": "string",
+          "enum": ["WATER", "SPARKLING", "TEA", "ELECTROLYTE", "INFUSED"],
+          "description": "Category of beverage logged."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local calendar date key in YYYY-MM-DD format."
+        },
+        "loggedAtMillis": {
+          "type": "integer",
+          "description": "Client epoch timestamp in milliseconds when the drink was consumed."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional short note (0 to 120 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (clients must send FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (clients must send FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "amountMl",
+        "beverageType",
+        "dateKey",
+        "loggedAtMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user hydration preferences, daily goals, optional metrics, and reminder schedule."
+    },
+    "/users/{userId}/logs/{logId}": {
+      "schema": { "$ref": "#/entities/HydrationLog" },
+      "description": "Per-user hydration intake entries ordered by loggedAtMillis."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Dewdrop",
+  "description": "A calm daily water intake tracker and hydration reminder app with smart schedules, streaks, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
